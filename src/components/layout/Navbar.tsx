@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { LogIn, Menu, X } from 'lucide-react';
 
@@ -13,8 +13,16 @@ const navLinks = [
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const location = useLocation();
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const [menu, setMenu] = useState({ locationKey: location.key, open: false });
+
+  // Reset the disclosure before rendering a different history entry.
+  if (menu.locationKey !== location.key) {
+    setMenu({ locationKey: location.key, open: false });
+  }
+  const isMobileMenuOpen = menu.locationKey === location.key && menu.open;
+  const setIsMobileMenuOpen = (open: boolean) => setMenu({ locationKey: location.key, open });
 
   useEffect(() => {
     const onScroll = () => setIsScrolled(window.scrollY > 24);
@@ -27,6 +35,12 @@ export function Navbar() {
 
   return (
     <header
+      onKeyDown={(event) => {
+        if (event.key === 'Escape' && isMobileMenuOpen) {
+          setIsMobileMenuOpen(false);
+          toggleRef.current?.focus();
+        }
+      }}
       style={{
         position: 'fixed',
         top: 0,
@@ -41,7 +55,7 @@ export function Navbar() {
     >
       <nav
         className="container-inner"
-        style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: 72 }}
+        style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: 'var(--de-header-height)' }}
       >
         {/* Wordmark */}
         <Link
@@ -51,14 +65,9 @@ export function Navbar() {
           style={{ display: 'flex', alignItems: 'center', textDecoration: 'none' }}
         >
           <img
-            src="/logo.webp" width={800} height={258}
+              src="/logo.webp" width={800} height={258}
             alt="Desarrollos Elaborados"
-            style={{
-              width: 196,
-              height: 52,
-              objectFit: 'contain',
-              objectPosition: 'center 54%',
-            }}
+            className="navbar-logo"
           />
         </Link>
 
@@ -133,9 +142,11 @@ export function Navbar() {
 
         {/* Mobile toggle */}
         <button
+          type="button"
+          ref={toggleRef}
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           className="xl:hidden flex"
-          aria-label="Menú"
+          aria-label={isMobileMenuOpen ? 'Cerrar menú' : 'Abrir menú'}
           aria-expanded={isMobileMenuOpen}
           aria-controls="mobile-navigation"
           style={{
@@ -157,16 +168,11 @@ export function Navbar() {
       {/* Mobile menu */}
       <div
         id="mobile-navigation"
-        className="xl:hidden flex"
-        style={{
-          overflow: 'hidden',
-          maxHeight: isMobileMenuOpen ? '28rem' : 0,
-          transition: 'max-height 300ms cubic-bezier(0.2,0.6,0.2,1)',
-          background: '#fff',
-          borderTop: isMobileMenuOpen ? '1px solid var(--border-color)' : 'none',
-        }}
+        className={`xl:hidden grid mobile-navigation ${isMobileMenuOpen ? 'is-open' : ''}`}
+        aria-hidden={!isMobileMenuOpen}
+        inert={!isMobileMenuOpen}
       >
-        <div className="container-inner py-5 flex flex-col" style={{ gap: 2 }}>
+        <div className="container-inner mobile-navigation-inner flex flex-col">
           {navLinks.map((link) => (
             <Link
               key={link.path}
