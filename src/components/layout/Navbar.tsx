@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { LogIn, Menu, X } from 'lucide-react';
 
@@ -13,8 +13,16 @@ const navLinks = [
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const location = useLocation();
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const [menu, setMenu] = useState({ locationKey: location.key, open: false });
+
+  // Reset the disclosure before rendering a different history entry.
+  if (menu.locationKey !== location.key) {
+    setMenu({ locationKey: location.key, open: false });
+  }
+  const isMobileMenuOpen = menu.locationKey === location.key && menu.open;
+  const setIsMobileMenuOpen = (open: boolean) => setMenu({ locationKey: location.key, open });
 
   useEffect(() => {
     const onScroll = () => setIsScrolled(window.scrollY > 24);
@@ -22,15 +30,17 @@ export function Navbar() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  useEffect(() => {
-    setIsMobileMenuOpen(false);
-  }, [location.pathname]);
-
   const isActive = (path: string) =>
     path === '/' ? location.pathname === '/' : location.pathname.startsWith(path);
 
   return (
     <header
+      onKeyDown={(event) => {
+        if (event.key === 'Escape' && isMobileMenuOpen) {
+          setIsMobileMenuOpen(false);
+          toggleRef.current?.focus();
+        }
+      }}
       style={{
         position: 'fixed',
         top: 0,
@@ -45,7 +55,7 @@ export function Navbar() {
     >
       <nav
         className="container-inner"
-        style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: 72 }}
+        style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: 'var(--de-header-height)' }}
       >
         {/* Wordmark */}
         <Link
@@ -133,7 +143,8 @@ export function Navbar() {
         {/* Mobile toggle */}
         <button
           type="button"
-          onClick={() => setIsMobileMenuOpen((open) => !open)}
+          ref={toggleRef}
+          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           className="xl:hidden flex"
           aria-label={isMobileMenuOpen ? 'Cerrar menú' : 'Abrir menú'}
           aria-expanded={isMobileMenuOpen}

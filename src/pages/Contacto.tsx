@@ -198,8 +198,8 @@ export function Contacto() {
 
       <section className="py-20 md:py-28 bg-white">
         <div className="max-w-[90rem] mx-auto px-6 md:px-12 lg:px-16">
-          <div className="grid lg:grid-cols-[1.1fr_0.9fr] gap-14 lg:gap-20 items-start">
-            <div className="order-2 lg:order-1">
+          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] gap-14 lg:gap-20 items-start">
+            <div className="min-w-0 order-2 lg:order-1">
               <form onSubmit={handleSubmit} noValidate className="space-y-8" aria-busy={isSending}>
                 <fieldset disabled={isSending} className="space-y-8 min-w-0">
                 <div className="absolute -left-[10000px] w-px h-px overflow-hidden" aria-hidden="true">
@@ -447,7 +447,7 @@ export function Contacto() {
               </form>
             </div>
 
-            <div className="order-1 lg:order-2">
+            <div className="min-w-0 order-1 lg:order-2">
               <div className="bg-cream rounded-3xl p-8 space-y-8 lg:sticky lg:top-28">
                 <div>
                   <h3 className="font-serif text-xl text-graphite mb-4">Qué pasa después de enviar</h3>
@@ -479,9 +479,9 @@ export function Contacto() {
                     <div className="w-10 h-10 bg-white rounded-lg flex items-center justify-center flex-shrink-0 shadow-xs">
                       <Mail className="w-5 h-5 text-orange" />
                     </div>
-                    <div>
+                    <div className="min-w-0">
                       <div className="font-medium text-graphite text-sm">Correo electrónico</div>
-                      <a href={`mailto:${CONTACT_EMAIL}`} className="text-graphite/70 hover:text-orange transition-colors text-sm">
+                      <a href={`mailto:${CONTACT_EMAIL}`} className="text-graphite/70 hover:text-orange transition-colors text-sm [overflow-wrap:anywhere]">
                         {CONTACT_EMAIL}
                       </a>
                     </div>

@@ -14,7 +14,7 @@ export function Privacidad() {
             Volver al inicio
           </Link>
           <div className="flex items-center gap-4 mb-6">
-            <div className="w-14 h-14 bg-cobalt/10 rounded-xl flex items-center justify-center">
+            <div className="w-14 h-14 shrink-0 bg-cobalt/10 rounded-xl flex items-center justify-center">
               <Shield className="w-7 h-7 text-cobalt" />
             </div>
             <div>
@@ -73,7 +73,7 @@ export function Privacidad() {
               <div className="bg-cream rounded-xl p-5 space-y-1">
                 <p>
                   <strong>Correo:</strong>{' '}
-                  <a href={`mailto:${CONTACT_EMAIL}`} className="text-orange hover:underline">
+                  <a href={`mailto:${CONTACT_EMAIL}`} className="text-orange hover:underline [overflow-wrap:anywhere]">
                     {CONTACT_EMAIL}
                   </a>
                 </p>

@@ -2,6 +2,15 @@
 
 Este archivo es el registro cronológico de cambios relevantes en la web pública. Se conserva como historial acumulativo: **las entradas anteriores no se reescriben**; cada intervención agrega fecha, rama, alcance, validaciones y pendientes.
 
+## 2026-12-07 · Monclova — Validación del borrador #2
+
+- Rama: `mejora-responsive-motion`, sobre `estabilizacion` (`b7241cd`). Se comprobó que el PR #2 se puede fusionar con esa base; no se fusionó.
+- Se corrigió el desbordamiento de Contacto y Privacidad en 320 px y se agrupó Empresa/Legal para que no quede una quinta columna vacía de espacio en escritorio. El menú admite scroll en ventanas bajas y Escape lo cierra con foco de vuelta en el botón.
+- Se resolvieron los nueve errores de lint sin desactivar reglas. Los estilos compartidos de botón y toggle quedaron separados de sus componentes, y el esqueleto de la barra lateral tiene un ancho estable.
+- Verificación local: `npm ci` raíz y Functions, `npm run lint`, compilación web, 8 pruebas de interfaz y 5 de Functions. En el proyecto ficticio `demo-desarrollosweb`, Vitest confirmó 5/5 pruebas del emulador aislado Firestore (el CLI mostró una advertencia genérica al cerrar). Con Functions + Firestore, 4/5: el disparo automático no se pudo validar porque el worker local no puede abrir su socket Unix (`EPERM`).
+- Se revisaron 10 rutas con Chromium en 9 tamaños (320, 360, 375, 390, 430, 768, 1024 y 1280 px, además de 667 × 320 en horizontal): 90 combinaciones sin desbordamiento, errores JavaScript ni llamadas a Firebase. También se comprobó el menú con teclado, el pie responsive y el movimiento reducido. No se enviaron formularios reales.
+- Sigue bloqueada la publicación del PR #1: reglas activas compartidas de Firestore/Storage, remitente y proveedor autorizados, y validación de entrega automática. No se cambió ninguna regla, destino, credencial ni función en producción.
+
 ## 2026-11-03 — Corrección responsive y sistema de transiciones
 
 **Estado:** implementación versionada en rama de trabajo. Pendiente de ejecución de pruebas, validación visual y revisión antes de integrar.  

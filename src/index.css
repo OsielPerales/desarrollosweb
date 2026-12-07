@@ -410,9 +410,15 @@ img, video, canvas { max-width: 100%; height: auto; }
 }
 
 .mobile-navigation.is-open .mobile-navigation-inner {
+  /* Preserve every option in short/landscape viewports. */
+  max-height: calc(100dvh - var(--de-header-height) - 1px);
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
   padding-top: 1rem;
   padding-bottom: 1rem;
 }
+
+.mobile-navigation-inner > * { flex-shrink: 0; }
 
 .navbar-logo {
   display: block;

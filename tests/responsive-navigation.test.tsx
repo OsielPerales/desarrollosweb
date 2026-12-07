@@ -49,6 +49,26 @@ it('cierra el menú después de navegar a otra ruta', () => {
   expect(document.getElementById('mobile-navigation')?.getAttribute('aria-hidden')).toBe('true');
 });
 
+it('cierra con Escape y devuelve el foco al control', () => {
+  render(
+    <MemoryRouter>
+      <Navbar />
+    </MemoryRouter>,
+  );
+
+  fireEvent.click(screen.getByRole('button', { name: 'Abrir menú' }));
+  const mobileLink = document.querySelector<HTMLAnchorElement>(
+    '#mobile-navigation a[href="/soluciones"]',
+  );
+  expect(mobileLink).not.toBeNull();
+  mobileLink!.focus();
+  fireEvent.keyDown(mobileLink!, { key: 'Escape' });
+
+  const toggle = screen.getByRole('button', { name: 'Abrir menú' });
+  expect(toggle.getAttribute('aria-expanded')).toBe('false');
+  expect(document.activeElement).toBe(toggle);
+});
+
 it('permite que el footer cambie de una a cuatro columnas según breakpoint', () => {
   render(
     <MemoryRouter>
@@ -61,4 +81,7 @@ it('permite que el footer cambie de una a cuatro columnas según breakpoint', ()
   expect(grid?.classList.contains('sm:grid-cols-2')).toBe(true);
   expect(grid?.classList.contains('lg:grid-cols-[minmax(0,2fr)_repeat(3,minmax(0,1fr))]')).toBe(true);
   expect((grid as HTMLElement | null)?.style.gridTemplateColumns).toBe('');
+  expect(grid?.children.length).toBe(4);
+  expect(grid?.lastElementChild?.textContent).toContain('Empresa');
+  expect(grid?.lastElementChild?.textContent).toContain('Legal');
 });
