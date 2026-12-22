@@ -73,8 +73,9 @@ export function Soluciones() {
               Tecnología que <span className="text-orange">resiste la realidad</span>
             </h1>
             <p className="text-lg md:text-xl text-graphite/70 leading-relaxed max-w-3xl">
-              Formar, automatizar o priorizar. Aquí elegimos el siguiente paso con más claridad y menos ruido.
+              Capacitamos a tu equipo en IA y diseñamos automatizaciones para ventas, diseño y producción.
             </p>
+            <Link className="btn-primary mt-6" to="/#aplicaciones">Explorar aplicaciones</Link>
           </div>
         </div>
       </section>

@@ -24,6 +24,10 @@
         "**/.*",
         "**/node_modules/**"
       ],
+      "redirects": [
+        { "source": "/iaprende", "destination": "https://iaprende-1415d.web.app/login", "type": 302 },
+        { "source": "/cnc-master", "destination": "https://studio--cnc-master-app.us-central1.hosted.app/login", "type": 302 }
+      ],
       "rewrites": [
         {
           "source": "**",

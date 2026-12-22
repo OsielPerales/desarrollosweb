@@ -68,12 +68,12 @@ export function Laboratorio() {
               <p className="text-lg md:text-xl text-graphite/70 leading-relaxed mb-8 max-w-2xl">
                 Validamos ideas, herramientas y decisiones en una operación industrial que ya conoce la fricción real.
               </p>
-              <div className="flex flex-col sm:flex-row gap-4">
+              <div className="flex flex-col sm:flex-row flex-wrap gap-4">
                 <Link to="/contacto" className="btn-primary gap-2">
                   Quiero validar una solución
                   <ArrowRight className="w-4 h-4" />
                 </Link>
-                <Link to="/contacto" className="btn-secondary gap-2">
+                <Link to="/contacto?producto=cyd" className="btn-secondary gap-2">
                   Quiero una cotización de manufactura
                   <ArrowRight className="w-4 h-4" />
                 </Link>

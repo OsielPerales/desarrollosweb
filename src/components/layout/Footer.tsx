@@ -1,3 +1,4 @@
+import { classroom } from '../../lib/products';
 import { Link } from 'react-router-dom';
 import { CONTACT_EMAIL } from '../../lib/contact';
 
@@ -12,6 +13,7 @@ const cols = [
   {
     heading: 'Servicios',
     links: [
+      { label: 'Aplicaciones', path: '/#aplicaciones' },
       { label: 'Academia iAprende', path: '/academia' },
       { label: 'Soluciones', path: '/soluciones' },
       { label: 'Laboratorio', path: '/laboratorio' },
@@ -40,7 +42,6 @@ export function Footer() {
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: '2fr 1fr 1fr 1fr',
             gap: 40,
             alignItems: 'start',
           }}
@@ -54,7 +55,7 @@ export function Footer() {
               style={{ display: 'inline-flex', alignItems: 'center', textDecoration: 'none', marginBottom: 16 }}
             >
               <img
-                src="/logo.png"
+                src="/marca.webp"
                 alt="Desarrollos Elaborados"
                 style={{
                   width: 196,
@@ -76,12 +77,12 @@ export function Footer() {
                 maxWidth: 280,
               }}
             >
-              Humanismo tecnológico. Skin in the Game. Construimos lo que enseñamos.
+              Enseñamos lo que aplicamos en nuestro taller de Monclova, Coahuila.
             </p>
             <a
               href={`mailto:${CONTACT_EMAIL}`}
               style={{
-                display: 'inline-block',
+                display: 'inline-block', overflowWrap: 'anywhere',
                 marginTop: 14,
                 fontFamily: "'Inter', system-ui, sans-serif",
                 fontSize: '0.8125rem',
@@ -149,7 +150,7 @@ export function Footer() {
             © {new Date().getFullYear()} Desarrollos Elaborados · Monclova, MX
           </span>
           <a
-            href="https://iaprende-1415d.web.app/login"
+            href={classroom}
             target="_blank"
             rel="noopener noreferrer"
             style={{

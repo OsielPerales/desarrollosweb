@@ -1,3 +1,4 @@
+import { classroom } from '../lib/products';
 import { ArrowRight, BookOpen, GraduationCap, Monitor, Target, Users } from 'lucide-react';
 import { useSEO } from '../hooks/useSEO';
 import { Link } from 'react-router-dom';
@@ -75,11 +76,11 @@ export function Academia() {
               <p className="text-lg md:text-xl text-graphite/70 leading-relaxed mb-8 max-w-2xl">
                 Preparamos a cada rol para usar IA con más criterio, menos resistencia y mejor adopción.
               </p>
-              <div className="flex flex-col sm:flex-row gap-4">
-                <Link to="/contacto" className="btn-primary gap-2">
-                  Diseñar plan de formación
+              <div className="flex flex-col sm:flex-row flex-wrap gap-4">
+                <a href={classroom} className="btn-primary gap-2">
+                  Entrar a iAprende
                   <ArrowRight className="w-4 h-4" />
-                </Link>
+                </a>
                 <a href="#trayectos" className="btn-secondary gap-2 inline-flex">
                   Ver trayectos por rol
                   <ArrowRight className="w-4 h-4" />
@@ -221,7 +222,7 @@ export function Academia() {
             <p className="text-graphite/70 max-w-2xl mx-auto mb-8">
               Si quieres que la IA se vuelva capacidad real, empecemos por tu equipo.
             </p>
-            <Link to="/contacto" className="btn-primary gap-2 inline-flex">
+            <Link to="/contacto?producto=iaprende" className="btn-primary gap-2 inline-flex">
               Evaluar la madurez del equipo
               <ArrowRight className="w-4 h-4" />
             </Link>
