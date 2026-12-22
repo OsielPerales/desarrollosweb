@@ -1,13 +1,14 @@
+import { classroom } from '../../lib/products';
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { LogIn, Menu, X } from 'lucide-react';
 
 const navLinks = [
-  { path: '/', label: 'Inicio' },
+
   { path: '/soluciones', label: 'Soluciones' },
   { path: '/academia', label: 'Academia' },
   { path: '/laboratorio', label: 'Laboratorio' },
-  { path: '/reporte-ia-2025', label: 'Reporte IA' },
+  { path: '/#aplicaciones', label: 'Aplicaciones' },
   { path: '/nosotros', label: 'Nosotros' },
 ];
 
@@ -23,7 +24,7 @@ export function Navbar() {
   }, []);
 
   const isActive = (path: string) =>
-    path === '/' ? location.pathname === '/' : location.pathname.startsWith(path);
+    location.pathname + location.hash === path;
 
   return (
     <header
@@ -51,7 +52,7 @@ export function Navbar() {
           style={{ display: 'flex', alignItems: 'center', textDecoration: 'none' }}
         >
           <img
-            src="/logo.png"
+            src="/marca.webp"
             alt="Desarrollos Elaborados"
             style={{
               width: 196,
@@ -63,7 +64,7 @@ export function Navbar() {
         </Link>
 
         {/* Desktop nav links */}
-        <div className="hidden md:flex items-center" style={{ gap: 28 }}>
+        <div className="hidden xl:flex items-center" style={{ gap: 28 }}>
           {navLinks.map((link) => (
             <Link
               key={link.path}
@@ -104,9 +105,10 @@ export function Navbar() {
         </div>
 
         {/* Desktop actions */}
-        <div className="hidden md:flex items-center" style={{ gap: 12 }}>
+        <div className="hidden xl:flex items-center" style={{ gap: 12 }}>
           <a
-            href="https://iaprende-1415d.web.app/login"
+            onClick={() => setIsMobileMenuOpen(false)}
+            href={classroom}
             target="_blank"
             rel="noopener noreferrer"
             style={{
@@ -134,12 +136,11 @@ export function Navbar() {
         {/* Mobile toggle */}
         <button
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          className="md:hidden"
+          className="flex xl:hidden"
           aria-label="Menú"
           aria-expanded={isMobileMenuOpen}
           aria-controls="mobile-navigation"
           style={{
-            display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
             width: 40,
@@ -157,11 +158,11 @@ export function Navbar() {
 
       {/* Mobile menu */}
       <div
-        id="mobile-navigation"
-        className="md:hidden"
+        id="mobile-navigation" inert={!isMobileMenuOpen}
+        className="xl:hidden"
         style={{
-          overflow: 'hidden',
-          maxHeight: isMobileMenuOpen ? '28rem' : 0,
+          overflowY: 'auto',
+          maxHeight: isMobileMenuOpen ? 'calc(100dvh - 72px)' : 0,
           transition: 'max-height 300ms cubic-bezier(0.2,0.6,0.2,1)',
           background: '#fff',
           borderTop: isMobileMenuOpen ? '1px solid var(--border-color)' : 'none',
@@ -187,7 +188,8 @@ export function Navbar() {
             </Link>
           ))}
           <a
-            href="https://iaprende-1415d.web.app/login"
+            onClick={() => setIsMobileMenuOpen(false)}
+            href={classroom}
             target="_blank"
             rel="noopener noreferrer"
             style={{

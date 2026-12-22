@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { createLead } from '../hub/leadsService';
+import { useSearchParams } from 'react-router-dom';
+import { products } from '../lib/products';
 import { AlertCircle, ArrowRight, Check, Mail, MapPin, MessageCircle, Phone, Send } from 'lucide-react';
 import { useSEO } from '../hooks/useSEO';
 import { CONTACT_EMAIL, CONTACT_PHONE_DISPLAY, WHATSAPP_URL } from '../lib/contact';
@@ -44,17 +45,21 @@ export function Contacto() {
     canonicalPath: '/contacto',
   });
 
+  const [query] = useSearchParams();
+  const product = products.find(item => item.id === query.get('producto'));
+  const [sending, setSending] = useState(false);
+  const [fallback, setFallback] = useState('');
   const [formData, setFormData] = useState({
     nombre: '',
     email: '',
     telefono: '',
     empresa: '',
     tipoEmpresa: '',
-    intereses: [] as string[],
+    intereses: product ? [product.interest] : [],
     objetivo: '',
     etapa: '',
     urgencia: '',
-    mensaje: '',
+    mensaje: product ? `Me interesa ${product.name}. ` : '',
   });
 
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -97,9 +102,12 @@ export function Contacto() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!validate()) return;
+    if (sending || !validate()) return;
+    setSending(true);
+    setFallback('');
 
     try {
+      const { createLead } = await import('../hub/leadsService');
       await createLead({
         nombre: formData.nombre,
         email: formData.email,
@@ -115,8 +123,9 @@ export function Contacto() {
       console.warn('[HUB] Error guardando lead en Firestore:', err);
       const subject = encodeURIComponent(`Diagnóstico DE - ${formData.nombre}${formData.empresa ? ` (${formData.empresa})` : ''}`);
       const body = encodeURIComponent(buildMailtoBody());
-      window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
-      setIsSubmitted(true);
+      setFallback(`mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`);
+    } finally {
+      setSending(false);
     }
   };
 
@@ -191,13 +200,13 @@ export function Contacto() {
         <div className="max-w-[90rem] mx-auto px-6 md:px-12 lg:px-16">
           <div className="max-w-3xl">
             <span className="inline-block px-4 py-2 rounded-full bg-orange/10 text-orange text-sm font-medium font-mono mb-6">
-              Discovery guiado
+              Contacto
             </span>
             <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-graphite mb-6">
-              Ordenemos tu <span className="text-orange">siguiente movimiento</span>
+              Cuéntanos tu <span className="text-orange">proyecto</span>
             </h1>
             <p className="text-lg md:text-xl text-graphite/70 leading-relaxed">
-              Cuéntanos tu momento y te ayudamos a decidir si conviene formar, automatizar, diagnosticar o validar.
+              Describe qué necesitas fabricar, qué tarea quieres automatizar o qué le gustaría aprender a tu equipo.
             </p>
           </div>
         </div>
@@ -205,7 +214,7 @@ export function Contacto() {
 
       <section className="py-20 md:py-28 bg-white">
         <div className="max-w-[90rem] mx-auto px-6 md:px-12 lg:px-16">
-          <div className="grid lg:grid-cols-[1.1fr_0.9fr] gap-14 lg:gap-20 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-14 lg:gap-20 items-start">
             <div className="order-2 lg:order-1">
               <form onSubmit={handleSubmit} noValidate className="space-y-8">
                 <div className="space-y-6">
@@ -411,8 +420,8 @@ export function Contacto() {
                 </div>
 
                 <div className="flex flex-col sm:flex-row gap-3">
-                  <button type="submit" className="btn-primary gap-2 flex items-center justify-center">
-                    Enviar solicitud
+                  <button disabled={sending} type="submit" className="btn-primary gap-2 flex items-center justify-center">
+                    {sending ? 'Enviando…' : 'Enviar solicitud'}
                     <Send className="w-4 h-4" />
                   </button>
                   <button
@@ -424,7 +433,10 @@ export function Contacto() {
                     Prefiero WhatsApp
                   </button>
                 </div>
-                <p className="text-xs text-graphite/40">
+                {fallback && <p role="alert">
+                  No pudimos guardar tu solicitud. <a className="underline" href={fallback}>Abre el correo preparado</a> y envíalo desde tu aplicación, o usa WhatsApp.
+                </p>}
+                <p className="text-xs text-graphite/70">
                   Al enviar, autorizas el tratamiento de tus datos conforme a nuestra{' '}
                   <a href="/privacidad" className="underline hover:text-orange">
                     Política de Privacidad
@@ -468,7 +480,7 @@ export function Contacto() {
                     </div>
                     <div>
                       <div className="font-medium text-graphite text-sm">Correo electrónico</div>
-                      <a href={`mailto:${CONTACT_EMAIL}`} className="text-graphite/70 hover:text-orange transition-colors text-sm">
+                      <a href={`mailto:${CONTACT_EMAIL}`} className="[overflow-wrap:anywhere] text-graphite/70 hover:text-orange transition-colors text-sm">
                         {CONTACT_EMAIL}
                       </a>
                     </div>
@@ -484,7 +496,7 @@ export function Contacto() {
                         href={WHATSAPP_URL}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-graphite/70 hover:text-orange transition-colors text-sm"
+                        className="[overflow-wrap:anywhere] text-graphite/70 hover:text-orange transition-colors text-sm"
                       >
                         {CONTACT_PHONE_DISPLAY}
                       </a>
