@@ -1,3 +1,4 @@
+import { classroom, workshop } from '../../lib/products';
 import { Link } from 'react-router-dom';
 import { CONTACT_EMAIL } from '../../lib/contact';
 
@@ -149,7 +150,7 @@ export function Footer() {
             © {new Date().getFullYear()} Desarrollos Elaborados · Monclova, MX
           </span>
           <a
-            href="https://iaprende-1415d.web.app/login"
+            href={classroom}
             target="_blank"
             rel="noopener noreferrer"
             style={{
@@ -163,6 +164,22 @@ export function Footer() {
             onMouseLeave={(e) => (e.currentTarget.style.color = 'rgba(249,249,247,0.5)')}
           >
             Acceder a iAprende ↗
+          </a>
+          <a
+            href={workshop}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{
+              fontFamily: "'Inter', system-ui, sans-serif",
+              fontSize: '0.875rem',
+              color: 'rgba(249,249,247,0.5)',
+              textDecoration: 'none',
+              transition: 'color 200ms',
+            }}
+            onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--accent-color)')}
+            onMouseLeave={(e) => (e.currentTarget.style.color = 'rgba(249,249,247,0.5)')}
+          >
+            CNC Master (equipo) ↗
           </a>
         </div>
       </div>

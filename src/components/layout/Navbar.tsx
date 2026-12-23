@@ -1,3 +1,4 @@
+import { classroom } from '../../lib/products';
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { LogIn, Menu, X } from 'lucide-react';
@@ -106,7 +107,7 @@ export function Navbar() {
         {/* Desktop actions */}
         <div className="hidden md:flex items-center" style={{ gap: 12 }}>
           <a
-            href="https://iaprende-1415d.web.app/login"
+            href={classroom}
             target="_blank"
             rel="noopener noreferrer"
             style={{
@@ -187,7 +188,7 @@ export function Navbar() {
             </Link>
           ))}
           <a
-            href="https://iaprende-1415d.web.app/login"
+            href={classroom}
             target="_blank"
             rel="noopener noreferrer"
             style={{
